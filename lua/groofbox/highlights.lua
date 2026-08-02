@@ -416,6 +416,11 @@ return {
   FlashCurrent                          = { fg = p.superblue, bold = true },
   FlashLabel                            = { fg = p.supergreen, bold = true },
 
+  -- mini.jump2d --
+  MiniJump2dSpot                        = { fg = p.supergreen, bold = true, nocombine = true },
+  MiniJump2dSpotAhead                   = { fg = p.superblue, bold = true, nocombine = true },
+  MiniJump2dDim                         = { fg = p.gray9 },
+
   -- lazy --
   LazyProp                              = { fg = p.green },
   LazyReasonCmd                         = { fg = p.orange },
