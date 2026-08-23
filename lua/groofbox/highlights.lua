@@ -416,11 +416,6 @@ return {
   FlashCurrent                          = { fg = p.superblue, bold = true },
   FlashLabel                            = { fg = p.supergreen, bold = true },
 
-  -- mini.jump2d --
-  MiniJump2dSpot                        = { fg = p.supergreen, bold = true, nocombine = true },
-  MiniJump2dSpotAhead                   = { fg = p.superblue, bold = true, nocombine = true },
-  MiniJump2dDim                         = { fg = p.gray9 },
-
   -- lazy --
   LazyProp                              = { fg = p.green },
   LazyReasonCmd                         = { fg = p.orange },
@@ -434,6 +429,11 @@ return {
   LazyReasonSource                      = { fg = p.red },
   LazyReasonStart                       = { fg = p.blue },
   LazyNoCond                            = { fg = p.red },
+
+  -- leap --
+  LeapLabel                             = { fg = p.supergreen, bold = true, nocombine = true },
+  LeapMatch                             = { fg = p.superblue, bold = true, nocombine = true },
+  LeapBackdrop                          = { fg = p.gray9 },
 
   -- snacks --
   SnacksInputNormal                     = "NormalFloat",
