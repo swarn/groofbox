@@ -167,7 +167,7 @@ return {
   ["@string"]                           = "String",
   ["@string.documentation"]             = { fg = p.gray12 },
   ["@string.regexp"]                    = "String",
-  ["@string.escape"]                    = { fg = p.orange },
+  ["@string.escape"]                    = "Special",
   ["@string.special"]                   = "Special",
   ["@string.special.symbol"]            = { fg = p.gray16 },
   ["@string.special.path"]              = { fg = p.gray16 },
@@ -175,6 +175,7 @@ return {
 
   ["@character"]                        = "String",
   ["@character.special"]                = "Special",
+  ["@character.printf"]                 = "Special",
 
   ["@boolean"]                          = { fg = p.gray16 },
   ["@number"]                           = { fg = p.gray16 },
@@ -218,7 +219,7 @@ return {
 
   ["@punctuation.delimiter"]            = { fg = p.gray16 },
   ["@punctuation.bracket"]              = { fg = p.gray16 },
-  ["@punctuation.special"]              = { fg = p.orange },
+  ["@punctuation.special"]              = { fg = p.gray16 },
 
   ["@comment"]                          = "Comment",
   ["@comment.documentation"]            = "Comment",
@@ -383,6 +384,9 @@ return {
 
   -- toml --
   ["@property.toml"]                    = { fg = p.blue },
+
+  -- yaml --
+  ["@property.yaml"]                    = { fg = p.blue },
 
   -- markdown --
   -- highlight applied by my custom captures
