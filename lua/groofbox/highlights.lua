@@ -437,7 +437,7 @@ return {
   -- leap --
   LeapLabel                             = { fg = p.supergreen, bold = true, nocombine = true },
   LeapMatch                             = { fg = p.superblue, bold = true, nocombine = true },
-  LeapBackdrop                          = { fg = p.gray9 },
+  -- LeapBackdrop                          = { fg = p.gray9 },
 
   -- snacks --
   SnacksInputNormal                     = "NormalFloat",
