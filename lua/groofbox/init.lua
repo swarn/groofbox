@@ -7,6 +7,7 @@ function M.load()
   M.set_highlights()
   M.set_terminal()
   M.create_autocmds()
+  M.create_commands()
 end
 
 function M.set_highlights()
@@ -85,14 +86,24 @@ function M.create_autocmds()
     group = group,
     callback = function(args)
       local client = vim.lsp.get_client_by_id(args.data.client_id)
-      if not client or client.name ~= "clangd" then return end
+      if not client then return end
 
-      vim.api.nvim_create_autocmd("LspTokenUpdate", {
-        buffer = args.buf,
-        callback = M.cpp_highlights,
-      })
+      if client.name == "clangd" then
+        vim.api.nvim_create_autocmd("LspTokenUpdate", {
+          buffer = args.buf,
+          callback = M.cpp_highlights
+        })
+      end
     end,
   })
+end
+
+function M.create_commands()
+  vim.api.nvim_create_user_command(
+    "Colorize",
+    function() require("groofbox.colorize").toggle_colorize() end,
+    { desc = "Toggle live Oklch highlights in current buffer" }
+  )
 end
 
 return M
