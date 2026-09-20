@@ -1,4 +1,4 @@
-local hsluv = require("groofbox.hsluv").hsluv_to_hex
+local oklch = require("groofbox.oklch").oklch
 local p = require "groofbox.palette"
 
 return {
@@ -15,10 +15,10 @@ return {
   ColorColumn                 = { bg = p.gray2 },
 
   -- Selection/Search --
-  Visual                      = { bg = p.gray3 },
+  Visual                      = { bg = p.visual },
   VisualNOS                   = "Visual",
-  Search                      = { fg = p.hl_yellow, bg = p.gray0, reverse = true },
-  IncSearch                   = { fg = p.hl_orange, bg = p.gray0, reverse = true },
+  Search                      = { fg = p.hl_orange, bg = p.gray0, reverse = true },
+  IncSearch                   = { fg = p.yellow, bg = p.gray0, reverse = true },
   Substitute                  = "Search",
   CurSearch                   = "IncSearch",
   QuickFixLine                = "Visual",
@@ -67,14 +67,14 @@ return {
   -- Hidden/Non-Printable --
   NonText                     = { fg = p.gray5 },
   Conceal                     = { fg = p.gray8 },
-  SpecialKey                  = { fg = p.gray5 },
+  SpecialKey                  = { fg = p.gray8 },
   Whitespace                  = { fg = p.gray8 },
 
   -- Diff --
   DiffAdd                     = { bg = p.bg_green },
   DiffChange                  = { bg = p.bg_blue },
   DiffDelete                  = { bg = p.bg_red },
-  DiffText                    = { fg = p.gray0, bg = hsluv{60, 95, 70} },
+  DiffText                    = { fg = p.gray0, bg = p.hl_yellow },
 
   -- Terminal --
   Terminal                    = "Normal",
@@ -89,7 +89,7 @@ return {
   SpellLocal                  = { sp = p.blue, undercurl = true },
 
   -- Misc --
-  Directory  = { fg = p.blue },
+  Directory                   = { fg = p.blue },
 
   -- Neovim Floats --
   NormalFloat                 = { bg = p.gray2 },
@@ -297,8 +297,8 @@ return {
   -- LspReferenceRead                      = { },
   -- LspReferenceWrite                     = { },
   LspInlayHint                          = { fg = p.gray10 },
-  LspCodeLens                           = { fg = p.gray10},
-  LspCodeLensSeparator                  = { fg = p.gray10},
+  LspCodeLens                           = { fg = p.gray10 },
+  LspCodeLensSeparator                  = { fg = p.gray10 },
   -- LspSignatureActiveParameter           = { },
 
   --
@@ -372,15 +372,15 @@ return {
   ["@keyword.gitcommit"]                = { fg = p.green },
 
   -- csv --
-  csvCol0                               = { fg = hsluv{350, 80, 70} },
-  csvCol1                               = { fg = hsluv{135, 80, 80} },
-  csvCol2                               = { fg = hsluv{15, 90, 60} },
-  csvCol3                               = { fg = hsluv{175, 70, 75} },
-  csvCol4                               = { fg = hsluv{35, 90, 70} },
-  csvCol5                               = { fg = hsluv{225, 70, 75} },
-  csvCol6                               = { fg = hsluv{60, 90, 80} },
-  csvCol7                               = { fg = hsluv{275, 70, 75} },
-  csvCol8                               = { fg = hsluv{100, 90, 80} },
+  csvCol0                               = { fg = oklch(74, 0.15,  15) },
+  csvCol1                               = { fg = oklch(75, 0.14, 155) },
+  csvCol2                               = { fg = oklch(74, 0.15,  60) },
+  csvCol3                               = { fg = oklch(73, 0.10, 215) },
+  csvCol4                               = { fg = oklch(68, 0.17,  30) },
+  csvCol5                               = { fg = oklch(74, 0.12, 180) },
+  csvCol6                               = { fg = oklch(80, 0.15,  92) },
+  csvCol7                               = { fg = oklch(72, 0.13, 335) },
+  csvCol8                               = { fg = oklch(76, 0.14, 125) },
 
   -- toml --
   ["@property.toml"]                    = { fg = p.blue },
@@ -413,12 +413,6 @@ return {
   GitSignsDeleteInline                  = { fg = p.red },
   GitSignsChangeInline                  = { fg = p.blue },
   GitSignsCurrentLineBlame              = { fg = p.gray10 },
-
-  -- flash --
-  FlashBackdrop                         = { fg = p.gray9 },
-  FlashMatch                            = { fg = p.superblue, bold = true },
-  FlashCurrent                          = { fg = p.superblue, bold = true },
-  FlashLabel                            = { fg = p.supergreen, bold = true },
 
   -- lazy --
   LazyProp                              = { fg = p.green },
@@ -471,18 +465,4 @@ return {
   texMathEnvArgName                     = { fg = p.blue, italic = true },
   texTitleArg                           = { fg = p.yellow, bold = true },
   texAuthorArg                          = { fg = p.blue, italic = true },
-
-  -- render-markdown --
-  RenderMarkdownH1   = { fg = p.gray17, bg = p.block_aqua, bold = true },
-  RenderMarkdownH1Bg = { fg = p.gray17, bg = p.block_aqua, bold = true },
-  RenderMarkdownH2   = { fg = p.gray17, bg = p.block_blue, bold = true },
-  RenderMarkdownH2Bg = { fg = p.gray17, bg = p.block_blue, bold = true },
-  RenderMarkdownH3   = { fg = p.gray16, bg = p.gray1, bold = true, underline = true },
-  RenderMarkdownH3Bg = { fg = p.gray16, bg = p.gray1, bold = true, underline = true },
-  RenderMarkdownH4   = { fg = p.gray16, bg = p.gray1, bold = true },
-  RenderMarkdownH4Bg = { fg = p.gray16, bg = p.gray1, bold = true },
-  RenderMarkdownH5   = { fg = p.gray16, bg = p.gray1 },
-  RenderMarkdownH5Bg = { fg = p.gray16, bg = p.gray1 },
-  RenderMarkdownH6   = { fg = p.gray16, bg = p.gray1 },
-  RenderMarkdownH6Bg = { fg = p.gray16, bg = p.gray1 },
 }
