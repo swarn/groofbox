@@ -25,11 +25,11 @@ function M.set_terminal()
 
   -- dark
   vim.g.terminal_color_0 = p.gray1
-  vim.g.terminal_color_8 = p.gray1
+  vim.g.terminal_color_8 = p.gray10
 
   -- light
   vim.g.terminal_color_7 = p.gray16
-  vim.g.terminal_color_15 = p.gray16
+  vim.g.terminal_color_15 = p.gray18
 
   -- colors
   vim.g.terminal_color_1 = p.red
